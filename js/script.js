@@ -29,6 +29,17 @@ const PROJECTS = [
     details: '',   // รายละเอียดการทำงานของระบบ (เติมภายหลัง)
     role: '',      // หน้าที่ของคุณในทีม (เติมภายหลัง)
     url: ''
+  },
+  {
+    image: 'assets/projects/foundit-placeholder.svg',
+    title: 'FoundIt',
+    titleEn: 'Lost & Found Platform',
+    category: 'Web Project',
+    description: 'เว็บหาของหาย',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    details: '',
+    role: '',
+    url: 'https://foundit-online.infinityfreeapp.com/'
   }
 ];
 
@@ -276,7 +287,8 @@ function initPointer() {
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || !enabled()) return;
     cursor.classList.add('on');
-    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    // ต้องใช้ translate (ไม่ใช่ transform) ไม่อย่างนั้น scale ตอน hover จะคูณตำแหน่งจนวงกลมหลุดจากเมาส์
+    cursor.style.translate = `${e.clientX}px ${e.clientY}px`;
     cursor.classList.toggle('hover', !!e.target.closest('a, button, input, textarea, .card'));
 
     const card = e.target.closest('.card');

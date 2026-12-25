@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panjappol Shop</title>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="animations.js" defer></script>
+  <script>
+    var products = [];
+    var cart = {};
+    var editId = null;
+    var lastView = '';
+
+    const T = {
+      en: { form: 'Add / edit product', name: 'Product name', desc: 'Product description', hint: 'Please enter a brief description of the product.', cat: 'Category', pick: 'Select a category', all: 'All categories', electronics: 'Electronics', clothing: 'Clothing', books: 'Books', price: 'Price (฿)', img: 'Image URL (optional)', active: 'Active', inactive: 'Inactive', submit: 'Save product', search: 'Search products...', products: 'Products', add: 'Add to cart', addShort: 'Add', newItem: 'Add product', edit: 'Edit', del: 'Delete', confirm: 'Delete this product?', cart: 'Your cart', empty: 'Your cart is empty.', none: 'No products found.', subtotal: 'Subtotal', total: 'Total', remove: 'Remove', notice: 'Notice', required: 'Enter a name, a category and a price of 0 or more.', saved: 'Product saved', added: 'Added to cart', deleted: 'Product deleted', removed: 'Removed from cart' },
+      th: { form: 'เพิ่ม / แก้ไขสินค้า', name: 'ชื่อสินค้า', desc: 'รายละเอียดสินค้า', hint: 'กรอกคำอธิบายสินค้าสั้น ๆ', cat: 'หมวดหมู่', pick: 'เลือกหมวดหมู่', all: 'ทุกหมวดหมู่', electronics: 'อิเล็กทรอนิกส์', clothing: 'เสื้อผ้า', books: 'หนังสือ', price: 'ราคา (฿)', img: 'ลิงก์รูปภาพ (ไม่บังคับ)', active: 'เปิดขาย', inactive: 'ปิดขาย', submit: 'บันทึกสินค้า', search: 'ค้นหาสินค้า...', products: 'สินค้า', add: 'หยิบใส่ตะกร้า', addShort: 'ใส่ตะกร้า', newItem: 'เพิ่มสินค้า', edit: 'แก้ไข', del: 'ลบ', confirm: 'ต้องการลบสินค้านี้หรือไม่', cart: 'ตะกร้าของคุณ', empty: 'ยังไม่มีสินค้าในตะกร้า', none: 'ไม่พบสินค้า', subtotal: 'ราคารวมรายการ', total: 'ยอดรวมทั้งหมด', remove: 'นำออก', notice: 'แจ้งเตือน', required: 'กรุณากรอกชื่อ หมวดหมู่ และราคาตั้งแต่ 0 ขึ้นไป', saved: 'บันทึกสินค้าแล้ว', added: 'เพิ่มลงตะกร้าแล้ว', deleted: 'ลบสินค้าแล้ว', removed: 'นำออกจากตะกร้าแล้ว' }
+    };
+
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem('dg_' + key)) ?? fallback; } catch (e) { return fallback; }
+    }
+    function save(key, value) {
+      try { localStorage.setItem('dg_' + key, JSON.stringify(value)); } catch (e) { }
+    }
+    var lang = load('lang', 'en');
+    var theme = load('theme', 'dark');
+    const t = key => T[lang][key];
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const money = n => '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const P = {
+      headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>',
+      keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/>',
+      'moon-stars-fill': '<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+      'star-fill': '<path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+      'journal-bookmark-fill': '<path d="M5 3h14v18H5zM9 3v8l2-2 2 2V3"/>',
+      'moon-fill': '<path d="M5 3h14v18H5zM9 3v18"/>',
+      'key-fill': '<circle cx="8" cy="15" r="5"/><path d="m12 11 9-9M17 6l3 3"/>',
+      'lamp-fill': '<path d="M8 3h8l3 9H5zM12 12v9M8 21h8"/>',
+      bag: '<path d="M5 7h14l1 14H4zM9 10V6a3 3 0 0 1 6 0v4"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+      trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+      moon: '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+      x: '<path d="M6 6l12 12M18 6 6 18"/>'
+    };
+    const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.bag}</svg>`;
+
+    const samples = [
+      ['Kuromi Style Headphones', 'electronics', 1290, 'Wireless over-ear headphones in purple.', 'หูฟังครอบหูไร้สายสีม่วง', 'headphones'],
+      ['Lavender Mechanical Keyboard', 'electronics', 1890, 'Mechanical keyboard with purple keycaps.', 'คีย์บอร์ดแมคคานิคัล ปุ่มกดสีม่วง', 'keyboard'],
+      ['Gothic Black Hoodie', 'clothing', 890, 'Oversized hoodie in black.', 'ฮู้ดดี้โอเวอร์ไซซ์สีดำ', 'moon-stars-fill'],
+      ['Purple Star T-Shirt', 'clothing', 450, 'Purple T-shirt with a star print.', 'เสื้อยืดสีม่วงพิมพ์ลายดาว', 'star-fill'],
+      ['Gothic Fantasy Notebook', 'books', 199, 'Notebook with a dark fantasy cover.', 'สมุดโน้ตปกแฟนตาซีโทนเข้ม', 'journal-bookmark-fill'],
+      ['Purple Moon Diary', 'books', 259, 'Daily journal with a lavender cover.', 'ไดอารี่ปกสีลาเวนเดอร์', 'moon-fill'],
+      ['Cute Skull Keychain', 'clothing', 129, 'Small skull keychain.', 'พวงกุญแจหัวกะโหลกขนาดเล็ก', 'key-fill'],
+      ['Lavender Desk Lamp', 'electronics', 590, 'Compact desk lamp in purple.', 'โคมไฟตั้งโต๊ะสีม่วง ขนาดกะทัดรัด', 'lamp-fill']
+    ].map(([name, category, price, description, th, icon], i) =>
+      ({ id: 'sample-' + (i + 1), name, category, price, description, th, icon, active: true }));
+
+    function notify(key) {
+      $('toastTitle').textContent = t('notice');
+      $('toastText').textContent = t(key);
+      bootstrap.Toast.getOrCreateInstance($('toast-container'), { delay: 2200 }).show();
+    }
+
+    function submitForm() {
+      const productName = $('productName').value.trim();
+      const productDescription = $('productDescription').value.trim();
+      const productCategory = $('productCategory').value;
+      const price = parseFloat($('productPrice').value);
+      const isActive = $('active').checked;
+
+      if (!productName || !productCategory || !(price >= 0)) return notify('required');
+
+      const old = products.find(p => p.id === editId);
+      const product = {
+        id: editId || 'p-' + Date.now(),
+        name: productName,
+        description: productDescription,
+        category: productCategory,
+        price: Math.round(price * 100) / 100,
+        image: $('productImage').value.trim(),
+        icon: old ? old.icon : 'bag-heart-fill',
+        th: old && old.description === productDescription ? old.th : '',
+        active: isActive
+      };
+
+      // Save product to the products array
+      if (old) products[products.indexOf(old)] = product;
+      else products.push(product);
+      save('products', products);
+
+      //Reset form after save
+      $('productForm').reset();
+      editId = null;
+      displayProducts();
+      displayCart();
+      notify('saved');
+    }
+
+    function displayProducts() {
+      const productList = $('productList');
+      const searchQuery = $('keyword').value.trim().toLowerCase();
+      const category = $('filter').value;
+      const filteredProducts = products.filter(p =>
+        (!category || p.category === category) &&
+        [p.name, p.description, p.th || '', p.category, t(p.category)].join(' ').toLowerCase().includes(searchQuery));
+
+      const view = filteredProducts.map(p => p.id).join();
+      const changed = view !== lastView;
+      lastView = view;
+
+      productList.innerHTML = filteredProducts.map(p => `
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-col">
+      <article class="item">
+        <div class="pic">${icon(p.icon)}
+          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">` : ''}
+          <div class="tools">
+            <button class="icon-btn" data-act="edit" data-id="${p.id}" aria-label="${t('edit')}" title="${t('edit')}">${icon('edit')}</button>
+            <button class="icon-btn" data-act="del" data-id="${p.id}" aria-label="${t('del')}" title="${t('del')}">${icon('trash')}</button>
+          </div>
+        </div>
+        <div class="body">
+          <span class="meta">${t(p.category)}${p.active ? '' : ' (' + t('inactive') + ')'}</span>
+          <h2 class="title">${esc(p.name)}</h2>
+          <p class="desc">${esc(lang === 'th' && p.th ? p.th : p.description)}</p>
+          <div class="buy">
+            <span class="price">${money(p.price)}</span>
+            <button class="btn btn-p" data-act="add" data-id="${p.id}" aria-label="${t('add')}" ${p.active ? '' : 'disabled'}>${icon('plus')}${t('addShort')}</button>
+          </div>
+        </div>
+      </article>
+    </div>`).join('') || `<p class="muted text-center py-4">${t('none')}</p>`;
+      if (changed && window.animateCards) window.animateCards();
+    }
+
+    function displayCart() {
+      let total = 0, count = 0;
+      const rows = Object.entries(cart).map(([id, qty]) => {
+        const p = products.find(x => x.id === id);
+        if (!p || !p.active) { delete cart[id]; return ''; }
+        const cents = Math.round(p.price * 100) * qty;
+        total += cents; count += qty;
+        return `<div class="border-bottom py-2">
+      <div class="d-flex justify-content-between"><strong>${esc(p.name)}</strong><span class="muted">${money(p.price)}</span></div>
+      <div class="d-flex align-items-center gap-2 mt-2">
+        <button class="btn btn-sm btn-o" data-act="minus" data-id="${id}" aria-label="-1">−</button>
+        <span>${qty}</span>
+        <button class="btn btn-sm btn-o" data-act="plus" data-id="${id}" aria-label="+1">+</button>
+        <button class="btn btn-sm btn-o" data-act="remove" data-id="${id}">${t('remove')}</button>
+        <span class="ms-auto price">${t('subtotal')}: ${money(cents / 100)}</span>
+      </div></div>`;
+      }).join('');
+      $('cartItems').innerHTML = rows || `<p class="muted">${t('empty')}</p>`;
+      $('total').textContent = money(total / 100);
+      $('count').textContent = count;
+      save('cart', cart);
+    }
+
+    function applySettings() {
+      document.documentElement.dataset.bsTheme = theme;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+      $('keyword').placeholder = t('search');
+      $('langBtn').textContent = lang === 'en' ? 'ไทย' : 'EN';
+      $('themeIcon').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+      document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
+      save('lang', lang); save('theme', theme);
+      displayProducts(); displayCart();
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const { act, id } = b.dataset;
+      const p = products.find(x => x.id === id);
+      if (act === 'lang') { lang = lang === 'en' ? 'th' : 'en'; return applySettings(); }
+      if (act === 'theme') { theme = theme === 'dark' ? 'light' : 'dark'; return applySettings(); }
+      if (act === 'add' || act === 'plus') cart[id] = (cart[id] || 0) + 1;
+      if (act === 'minus' && --cart[id] < 1) delete cart[id];
+      if (act === 'remove') { delete cart[id]; notify('removed'); }
+      if (act === 'add') {
+        notify('added');
+      }
+      if (act === 'edit') {
+        editId = id;
+        $('productName').value = p.name;
+        $('productDescription').value = p.description;
+        $('productCategory').value = p.category;
+        $('productPrice').value = p.price;
+        $('productImage').value = p.image || '';
+        $('active').checked = p.active;
+        bootstrap.Collapse.getOrCreateInstance($('productForm'), { toggle: false }).show();
+        $('formBtn').scrollIntoView();
+      }
+      if (act === 'del') {
+        if (!confirm(t('confirm'))) return;
+        products = products.filter(x => x.id !== id);
+        save('products', products);
+        if (editId === id) { editId = null; $('productForm').reset(); }
+        displayProducts(); notify('deleted');
+      }
+      displayCart();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Samples are used only when nothing has been saved, so refreshing never duplicates them
+      products = load('products', null);
+      if (!Array.isArray(products)) { products = samples; save('products', products); }
+      const oldText = ['Stylish purple wireless headphones.', 'Aesthetic mechanical keyboard with purple design.', 'Comfortable black oversized hoodie.', 'Cute purple graphic-style T-shirt.', 'Beautiful dark aesthetic notebook.', 'Lavender-themed daily journal.', 'Small gothic-inspired decorative keychain.', 'Minimal purple desk lamp.'];
+      products.forEach(p => {
+        const s = samples.find(x => x.id === p.id);
+        if (s && oldText.includes(p.description)) { p.description = s.description; p.th = s.th; }
+      });
+      save('products', products);
+      cart = load('cart', {});
+      applySettings();
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="container d-flex align-items-center gap-2">
+      <h1 class="me-auto">Panjapol Shop</h1>
+      <button class="btn btn-o" id="langBtn" data-act="lang"></button>
+      <button class="btn btn-o" data-act="theme" aria-label="Theme"><span id="themeIcon"></span></button>
+      <button class="btn btn-o" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-label="Cart"><span
+          data-icon="bag"></span><span id="count">0</span></button>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <div class="toolbar">
+      <div class="search"><input type="text" class="form-control" id="keyword" oninput="displayProducts()"><button
+          class="icon-btn" type="button" onclick="displayProducts()" aria-label="Search"><span
+            data-icon="search"></span></button></div>
+      <select class="form-select" id="filter" onchange="displayProducts()" aria-label="Category">
+        <option value="" data-i18n="all"></option>
+        <option value="electronics" data-i18n="electronics"></option>
+        <option value="clothing" data-i18n="clothing"></option>
+        <option value="books" data-i18n="books"></option>
+      </select>
+      <button class="btn btn-p" id="formBtn" type="button" data-bs-toggle="collapse" data-bs-target="#productForm"
+        aria-expanded="false" aria-controls="productForm"><span data-icon="plus"></span><span class="d-none d-sm-inline"
+          data-i18n="newItem"></span></button>
+    </div>
+    <form id="productForm" class="collapse mt-3 panel" onsubmit="event.preventDefault(); submitForm()">
+      <div class="mb-3"><label for="productName" class="form-label" data-i18n="name"></label><input type="text"
+          name="productName" id="productName" required class="form-control"></div>
+      <div class="mb-3"><label for="productDescription" class="form-label" data-i18n="desc"></label><textarea
+          name="productDescription" id="productDescription" class="form-control" rows="3"></textarea>
+        <div class="form-text" data-i18n="hint"></div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4"><label for="productCategory" class="form-label" data-i18n="cat"></label><select
+            name="productCategory" id="productCategory" class="form-select">
+            <option value="" data-i18n="pick"></option>
+            <option value="electronics" data-i18n="electronics"></option>
+            <option value="clothing" data-i18n="clothing"></option>
+            <option value="books" data-i18n="books"></option>
+          </select></div>
+        <div class="col-md-3"><label for="productPrice" class="form-label" data-i18n="price"></label><input
+            type="number" id="productPrice" min="0" step="0.01" class="form-control"></div>
+        <div class="col-md-5"><label for="productImage" class="form-label" data-i18n="img"></label><input type="url"
+            id="productImage" class="form-control"></div>
+      </div>
+      <div class="mb-3"><input class="form-check-input" type="checkbox" name="active" id="active"> <label
+          class="form-check-label" for="active" data-i18n="active"></label></div>
+      <button type="button" class="btn btn-p" onclick="submitForm()" data-i18n="submit"></button>
+    </form>
+
+    <h2 class="section" data-i18n="products"></h2>
+    <div id="productList" class="row g-4"></div>
+  </main>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+    <div class="offcanvas-header">
+      <h5 data-i18n="cart"></h5><button class="btn btn-o" data-bs-dismiss="offcanvas" aria-label="Close"><span
+          data-icon="x"></span></button>
+    </div>
+    <div class="offcanvas-body" id="cartItems"></div>
+    <div class="p-3 d-flex justify-content-between fs-5"><span data-i18n="total"></span><strong class="price"
+        id="total"></strong></div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div class="toast" role="alert" id="toast-container">
+      <div class="toast-header bg-transparent"><strong class="me-auto deco" id="toastTitle"></strong><button
+          type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
+      <div class="toast-body" id="toastText"></div>
+    </div>
+  </div>
+</body>
+
+</html>

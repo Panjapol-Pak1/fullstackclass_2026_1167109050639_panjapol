@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 44px clamp(24px, 5vw, 76px);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(69, 101, 180, 0.24), transparent 28%),
+    radial-gradient(circle at 82% 76%, rgba(55, 82, 146, 0.18), transparent 30%),
+    linear-gradient(135deg, #172846 0%, #101c38 48%, #0b152d 100%);
+  animation: app-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.orb-one {
+  width: 260px;
+  height: 260px;
+  right: -120px;
+  top: 8%;
+  background: radial-gradient(circle, rgba(95, 126, 209, 0.12), transparent 68%);
+}
+
+.orb-two {
+  width: 320px;
+  height: 320px;
+  bottom: -190px;
+  left: 8%;
+  background: radial-gradient(circle, rgba(105, 142, 221, 0.09), transparent 68%);
+}
+
+.app-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 1120px;
+  align-items: center;
+  gap: 15px;
+  margin: 0 auto 28px;
+}
+
+.brand-mark {
+  position: relative;
+  width: 47px;
+  height: 47px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 12px 28px rgba(3, 9, 24, 0.24);
+}
+
+.brand-mark span {
+  position: absolute;
+  left: 13px;
+  width: 21px;
+  height: 3px;
+  border-radius: 4px;
+  background: #91aaff;
+  transform-origin: center;
+}
+
+.brand-mark span:first-child {
+  top: 21px;
+  transform: rotate(0deg);
+}
+
+.brand-mark span:last-child {
+  top: 21px;
+  transform: rotate(90deg);
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  color: #f8fbff;
+  font-size: clamp(24px, 3vw, 31px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.app-header p {
+  margin: 0;
+  color: #9da9c4;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.calculator-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  max-width: 1120px;
+  grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+  gap: 22px;
+  margin: 0 auto;
+}
+
+@keyframes app-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    padding: 34px clamp(18px, 4vw, 42px);
+  }
+
+  .calculator-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.82fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    overflow-y: auto;
+  }
+
+  .calculator-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 24px 14px;
+  }
+
+  .app-header {
+    margin-bottom: 20px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-mark span {
+    left: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell,
+  .history-item {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

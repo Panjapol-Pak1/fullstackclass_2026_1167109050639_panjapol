@@ -1,0 +1,56 @@
+<section class="calculator-card" aria-labelledby="calculator-title">
+  <div class="card-heading">
+    <div class="heading-icon" aria-hidden="true">fx</div>
+    <div>
+      <p class="eyebrow">Calculator</p>
+      <h2 id="calculator-title">Make a calculation</h2>
+    </div>
+  </div>
+
+  <form (ngSubmit)="submit()" novalidate>
+    <div class="input-grid">
+      <label class="field">
+        <span>First number</span>
+        <input
+          type="text"
+          inputmode="decimal"
+          [(ngModel)]="firstNumber"
+          name="firstNumber"
+          placeholder="0"
+          autocomplete="off"
+        />
+      </label>
+
+      <label class="field operator-field">
+        <span>Operator</span>
+        <select [(ngModel)]="operator" name="operator" aria-label="Operator">
+          <option value="+">+ Addition</option>
+          <option value="-">- Subtraction</option>
+          <option value="*">* Multiplication</option>
+          <option value="/">/ Division</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Second number</span>
+        <input
+          type="text"
+          inputmode="decimal"
+          [(ngModel)]="secondNumber"
+          name="secondNumber"
+          placeholder="0"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
+    @if (errorMessage) {
+      <p class="validation-message" role="alert">{{ errorMessage }}</p>
+    }
+
+    <button class="calculate-button" type="submit">
+      <span>Calculate</span>
+      <span class="button-arrow" aria-hidden="true">→</span>
+    </button>
+  </form>
+</section>

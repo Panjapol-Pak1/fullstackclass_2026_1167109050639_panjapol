@@ -1,0 +1,57 @@
+<section class="history-card" aria-labelledby="history-title">
+  <header class="history-header">
+    <div>
+      <p class="eyebrow">Results</p>
+      <h2 id="history-title">Calculation History</h2>
+    </div>
+    <span class="history-count" [attr.aria-label]="history().length + ' history records'">
+      {{ history().length }}
+    </span>
+  </header>
+
+  <button
+    class="clear-button"
+    type="button"
+    [disabled]="history().length === 0"
+    (click)="clear()"
+  >
+    Clear History
+  </button>
+
+  @if (history().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">
+        <span>∅</span>
+      </div>
+      <h3>No calculations yet</h3>
+      <p>Your successful calculations will appear here.</p>
+    </div>
+  } @else {
+    <div class="history-list" aria-live="polite">
+      @for (item of history(); track item.id) {
+        <article
+          class="history-item"
+          [class.new-item]="newestId() === item.id"
+          [class.deleting-item]="deletingIds().has(item.id)"
+        >
+          <div class="expression">
+            <span>{{ formatNumber(item.firstNumber) }}</span>
+            <span class="operator">{{ item.operator }}</span>
+            <span>{{ formatNumber(item.secondNumber) }}</span>
+            <span class="equals">=</span>
+            <strong>{{ formatNumber(item.result) }}</strong>
+          </div>
+          <button
+            class="delete-button"
+            type="button"
+            [attr.aria-label]="'Delete calculation ' + formatNumber(item.firstNumber) + ' ' + item.operator + ' ' + formatNumber(item.secondNumber)"
+            [disabled]="deletingIds().has(item.id)"
+            (click)="delete(item.id)"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,25 @@
+<main class="app-shell">
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </div>
+    <div>
+      <h1>Glass Calculator</h1>
+      <p>Simple, Smart &amp; Beautiful Calculator</p>
+    </div>
+  </header>
+
+  <div class="calculator-layout">
+    <app-calculator-form (calculate)="calculate($event)" />
+    <app-calculation-history
+      [history]="history()"
+      [newestId]="newestId()"
+      (deleteItem)="deleteItem($event)"
+      (clearHistory)="clearHistory()"
+    />
+  </div>
+</main>

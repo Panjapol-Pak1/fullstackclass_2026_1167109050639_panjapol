@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAK. | Panjapol Suwanarangsee — Portfolio</title>
+  <meta name="description" content="Portfolio ของนายปัญจพล สุวรรณรังษี (Pak) นักศึกษาวิทยาการคอมพิวเตอร์ มทร.ธัญบุรี">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- ตั้งค่าธีมก่อนวาดหน้าจอ เพื่อไม่ให้สีกระพริบ -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme;
+      try { theme = localStorage.getItem('pak-theme'); } catch (e) {}
+      if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.theme = theme;
+      root.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Fredoka:wght@500;600;700&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__logo">PAK<span>.</span></div>
+    <div class="preloader__bar"><i></i></div>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- พื้นหลัง: แสงเรืองรอง + ของตกแต่งลอย (สร้างโดย JavaScript) -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+    <div id="decorations"></div>
+  </div>
+
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <header class="header">
+    <nav class="nav glass" aria-label="เมนูหลัก">
+      <button type="button" class="logo" id="logo" aria-label="PAK. คลิกเพื่อปล่อยดาว">PAK<span>.</span></button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__tools">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="สลับเป็นโหมดมืด"><i class="fa-solid fa-moon"></i></button>
+        <button type="button" class="icon-btn nav__burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navMenu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="hero container" id="home">
+      <div class="hero__text">
+        <p class="eyebrow reveal">HELLO, I'M</p>
+        <h1 class="hero__name" id="heroName">
+          <span>Panjapol</span>
+          <span>Suwanarangsee</span>
+        </h1>
+        <p class="hero__nick reveal">call me <strong>Pak</strong> · แป๊ก</p>
+        <p class="hero__role reveal">Computer Science Student &amp; Creative Developer</p>
+        <p class="hero__typing reveal" aria-hidden="true"><span id="typing">I love building things through code.</span><span class="caret"></span></p>
+        <div class="hero__actions reveal">
+          <a href="#projects" class="btn btn--primary magnetic">Explore My Work <i class="fa-solid fa-wand-magic-sparkles"></i></a>
+          <a href="#contact" class="btn btn--ghost magnetic">Contact Me <i class="fa-solid fa-paper-plane"></i></a>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" id="heroVisual">
+        <div class="portrait" data-depth="8">
+          <!-- เปลี่ยนรูปของคุณที่นี่ เช่น assets/images/pak.jpg -->
+          <img src="assets/images/profile-placeholder.svg" alt="รูปโปรไฟล์ของ Pak (รูปชั่วคราว)" width="400" height="400">
+        </div>
+        <div class="chip chip--1 glass" data-depth="26"><i class="fa-solid fa-code"></i> &lt;code/&gt;</div>
+        <div class="chip chip--2 glass" data-depth="-20"><i class="fa-solid fa-gamepad"></i> Gamer</div>
+        <div class="chip chip--3 glass" data-depth="18"><i class="fa-solid fa-headphones"></i> Music</div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section container" id="about">
+      <header class="section__head reveal">
+        <h2>Get to Know Me!</h2>
+        <p>มาทำความรู้จักกันหน่อย</p>
+      </header>
+
+      <div class="about">
+        <article class="card glass intro reveal">
+          <i class="card__icon fa-solid fa-laptop-code"></i>
+          <p class="intro__en" lang="en">"I'm a Computer Science student who loves technology, creativity, and building things through code."</p>
+          <p class="intro__th">สวัสดีครับ ผมแป๊ก นักศึกษาวิทยาการคอมพิวเตอร์ที่รักเทคโนโลยี ความคิดสร้างสรรค์ และการสร้างสิ่งต่าง ๆ ด้วยโค้ด</p>
+        </article>
+
+        <dl class="facts">
+          <div class="card glass fact fact--wide reveal"><dt><i class="fa-solid fa-id-card"></i> Full Name</dt><dd>นายปัญจพล สุวรรณรังษี<small lang="en">Panjapol Suwanarangsee</small></dd></div>
+          <div class="card glass fact reveal"><dt><i class="fa-solid fa-face-smile"></i> Nickname</dt><dd>Pak (แป๊ก)</dd></div>
+          <div class="card glass fact reveal"><dt><i class="fa-solid fa-cake-candles"></i> Age</dt><dd>20 ปี</dd></div>
+          <div class="card glass fact fact--wide reveal"><dt><i class="fa-solid fa-building-columns"></i> University</dt><dd>มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</dd></div>
+          <div class="card glass fact fact--wide reveal"><dt><i class="fa-solid fa-flask"></i> Faculty</dt><dd>วิทยาศาสตร์และเทคโนโลยี</dd></div>
+          <div class="card glass fact reveal"><dt><i class="fa-solid fa-microchip"></i> Major</dt><dd>วิทยาการคอมพิวเตอร์<small lang="en">Computer Science</small></dd></div>
+          <div class="card glass fact reveal"><dt><i class="fa-solid fa-graduation-cap"></i> Year of Study</dt><dd>ชั้นปีที่ 3</dd></div>
+        </dl>
+
+        <div class="hobbies">
+          <article class="card glass hobby reveal">
+            <span class="hobby__art"><i class="fa-solid fa-gamepad"></i></span>
+            <div><h3>Playing Games</h3><p>เล่นเกม</p></div>
+          </article>
+          <article class="card glass hobby reveal">
+            <span class="hobby__art hobby__art--music"><i class="fa-solid fa-headphones"></i></span>
+            <div><h3>Listening to Music</h3><p>ฟังเพลง</p></div>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS (แก้ไขข้อมูลใน js/script.js) -->
+    <section class="section container" id="skills">
+      <header class="section__head reveal">
+        <h2>What I Can Do</h2>
+        <p>ภาษาที่ใช้เขียนโปรแกรม</p>
+      </header>
+      <div class="skills" id="skillGrid"></div>
+      <noscript><p>HTML, CSS, JavaScript, Python, C, Java</p></noscript>
+    </section>
+
+    <!-- 4. PROJECTS (เพิ่มผลงานใน js/script.js) -->
+    <section class="section container" id="projects">
+      <header class="section__head reveal">
+        <h2>Things I've Created</h2>
+        <p>ผลงานของผม</p>
+      </header>
+      <div class="projects" id="projectGrid"></div>
+      <noscript><p>ระบบประเมินผลการปฏิบัติราชการบุคลากรสายวิชาการ คณะวิทยาศาสตร์และเทคโนโลยี</p></noscript>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section class="section container" id="contact">
+      <header class="section__head reveal">
+        <h2>Let's Talk!</h2>
+        <p>ทักมาคุยกันได้เลย</p>
+      </header>
+
+      <div class="contact">
+        <ul class="channels">
+          <li class="reveal">
+            <a class="channel card glass" href="https://www.instagram.com/panjapol_pak/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-instagram" style="--brand:#e1306c"></i><span><b>Instagram</b>panjapol_pak</span><i class="channel__go fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </li>
+          <li class="reveal">
+            <!-- เมื่อมีลิงก์โปรไฟล์ Facebook ให้เปลี่ยนเป็น <a href="..."> -->
+            <button type="button" class="channel card glass" data-copy="แป๊ก 'กี้">
+              <i class="fa-brands fa-facebook" style="--brand:#1877f2"></i><span><b>Facebook</b>แป๊ก 'กี้</span><i class="channel__go fa-regular fa-copy"></i>
+            </button>
+          </li>
+          <li class="reveal">
+            <a class="channel card glass" href="tel:+66934242117">
+              <i class="fa-solid fa-phone" style="--brand:#8b5cf6"></i><span><b>Phone</b>093-424-2117</span><i class="channel__go fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+          <li class="reveal">
+            <button type="button" class="channel card glass" data-copy="pp.kfc">
+              <i class="fa-brands fa-line" style="--brand:#06c755"></i><span><b>Line ID</b>pp.kfc</span><i class="channel__go fa-regular fa-copy"></i>
+            </button>
+          </li>
+          <li class="reveal">
+            <a class="channel card glass" href="mailto:pp.kfc170449@gmail.com">
+              <i class="fa-solid fa-envelope" style="--brand:#ec4899"></i><span><b>Email</b>pp.kfc170449@gmail.com</span><i class="channel__go fa-solid fa-arrow-right"></i>
+            </a>
+          </li>
+        </ul>
+
+        <form class="form card glass reveal" id="contactForm" novalidate>
+          <label for="name">Full Name <small>ชื่อ-นามสกุล</small></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">Email Address <small>อีเมล</small></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="subject">Subject <small>หัวข้อ</small></label>
+          <input id="subject" name="subject" type="text" required>
+          <label for="message">Message <small>ข้อความ</small></label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button type="submit" class="btn btn--primary magnetic">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          <p class="form__note">เว็บเวอร์ชันสาธิต: ฟอร์มนี้ตรวจสอบข้อมูลเท่านั้น ยังไม่ส่งข้อความจริง หากต้องการติดต่อ กรุณาใช้ช่องทางที่แสดงไว้</p>
+          <div class="success" id="success" role="status" hidden>
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+            <p><b>ส่งข้อความเสร็จสิ้น</b><br><span id="successText"></span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="footer container glass">
+    <div class="logo">PAK<span>.</span></div>
+    <p lang="en">Panjapol Suwanarangsee</p>
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/panjapol_pak/" target="_blank" rel="noopener noreferrer" aria-label="Instagram panjapol_pak"><i class="fa-brands fa-instagram"></i></a></li>
+      <li><button type="button" data-copy="แป๊ก 'กี้" aria-label="คัดลอกชื่อ Facebook"><i class="fa-brands fa-facebook"></i></button></li>
+      <li><button type="button" data-copy="pp.kfc" aria-label="คัดลอก Line ID"><i class="fa-brands fa-line"></i></button></li>
+      <li><a href="mailto:pp.kfc170449@gmail.com" aria-label="ส่งอีเมล"><i class="fa-solid fa-envelope"></i></a></li>
+      <li><a href="tel:+66934242117" aria-label="โทรศัพท์"><i class="fa-solid fa-phone"></i></a></li>
+    </ul>
+    <a href="#home" class="btn btn--ghost magnetic">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+    <p class="footer__love">Made with Love &amp; Code <i class="fa-solid fa-heart"></i></p>
+    <p class="footer__copy">Copyright © 2026 Panjapol Suwanarangsee</p>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="กลับขึ้นด้านบน"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast glass" id="toast" role="status"></div>
+
+  <!-- หน้าต่างรายละเอียดโปรเจกต์ -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <button type="button" class="icon-btn modal__close" id="modalClose" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modalBody"></div>
+  </dialog>
+</body>
+</html>

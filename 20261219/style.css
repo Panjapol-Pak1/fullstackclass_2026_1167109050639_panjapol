@@ -1,0 +1,335 @@
+:root,
+[data-bs-theme=dark] {
+    --bg: #0F0F11;
+    --surface: #18181B;
+    --thumb: #202024;
+    --line: #27272A;
+    --line-hover: #52525B;
+    --text: #F4F4F5;
+    --muted: #A1A1AA
+}
+
+[data-bs-theme=light] {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --thumb: #F4F4F5;
+    --line: #E4E4E7;
+    --line-hover: #A1A1AA;
+    --text: #18181B;
+    --muted: #62626B
+}
+
+:root {
+    --accent: #6D4AE8;
+    --accent-hover: #5D3BD4;
+    --ease: cubic-bezier(.2, 0, 0, 1)
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 400 14px/1.5 Inter, 'IBM Plex Sans Thai', sans-serif
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    margin-bottom: 24px
+}
+
+h1 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 0
+}
+
+.section {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 24px 0 16px
+}
+
+.ic {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none
+}
+
+[data-icon],
+#themeIcon {
+    display: inline-flex
+}
+
+.btn {
+    --bs-btn-border-radius: 8px;
+    --bs-btn-font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    font-weight: 500
+}
+
+header .btn,
+.toolbar .btn,
+.toolbar .form-control,
+.toolbar .form-select {
+    height: 44px
+}
+
+.btn-p {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-color: #F4F4F5;
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-color: #F4F4F5;
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-color: #F4F4F5;
+    --bs-btn-disabled-bg: var(--thumb);
+    --bs-btn-disabled-color: var(--muted);
+    --bs-btn-disabled-border-color: var(--line)
+}
+
+.btn-o {
+    --bs-btn-color: var(--text);
+    --bs-btn-border-color: var(--line);
+    --bs-btn-hover-color: var(--text);
+    --bs-btn-hover-border-color: var(--line-hover);
+    --bs-btn-hover-bg: var(--surface);
+    --bs-btn-active-color: var(--text);
+    --bs-btn-active-bg: var(--thumb);
+    --bs-btn-active-border-color: var(--line-hover)
+}
+
+.form-control,
+.form-select {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--line);
+    border-radius: 8px;
+    font-size: 14px
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: none
+}
+
+.form-control::placeholder,
+.form-text {
+    color: var(--muted)
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent)
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px
+}
+
+.toolbar .search {
+    position: relative;
+    flex: 1;
+    min-width: 0
+}
+
+.search .form-control {
+    padding-right: 44px
+}
+
+.search .icon-btn {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    border-color: transparent;
+    background: none
+}
+
+.toolbar .form-select {
+    width: clamp(120px, 30vw, 200px)
+}
+
+.panel,
+.offcanvas,
+.toast {
+    background: var(--surface) !important;
+    color: var(--text);
+    border: 1px solid var(--line)
+}
+
+.panel {
+    border-radius: 12px;
+    padding: 20px
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px
+}
+
+.pic {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--thumb);
+    color: var(--muted)
+}
+
+.pic>.ic {
+    width: 40px;
+    height: 40px
+}
+
+.pic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.tools {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 4px
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted)
+}
+
+.icon-btn:hover {
+    color: var(--text);
+    border-color: var(--line-hover)
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 8px 8px
+}
+
+.meta {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.4;
+    margin: 4px 0
+}
+
+.desc {
+    font-size: 13px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 16px
+}
+
+.buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto
+}
+
+.price {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums
+}
+
+#total,
+.offcanvas .muted {
+    font-variant-numeric: tabular-nums
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.deco {
+    color: var(--text)
+}
+
+#count {
+    display: inline-block;
+    min-width: 1ch;
+    font-variant-numeric: tabular-nums
+}
+
+.item,
+.btn,
+.icon-btn,
+.form-control,
+.form-select {
+    transition: border-color .15s var(--ease), background-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease)
+}
+
+.item:hover {
+    border-color: var(--line-hover)
+}
+
+.btn:active,
+.icon-btn:active {
+    transform: scale(.98)
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation: none !important;
+        transition: none !important
+    }
+}
